@@ -1,0 +1,16 @@
+title: Akvile's writing stuff
+email: akvile.val1206@gmail.com
+description: >- 
+  Various thoughts, discoveries and stuff I find worth sharing.
+baseurl: "" 
+github_username:  akvileware
+
+
+domain: akvileware.github.io
+url: https://akvileware.github.io
+
+
+markdown: kramdown
+theme: minima
+plugins:
+  - jekyll-feed
