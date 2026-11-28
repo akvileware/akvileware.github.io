@@ -2,7 +2,7 @@
 layout: post
 title:  "Quick fix: PyArrow core dumped on group_by"
 date:   2025-08-05
-categories: pyarrow, quick fix 
+categories: [pyarrow, quick-fix]
 ---
 
 This quick fix is about a `vector::_M_default_append` error in the PyArrow library. This post will also show how you can significantly improve `group_by` performance by first converting categorical string columns to an integer or boolean data type.
@@ -40,14 +40,10 @@ In our setup, 'ts_ceiling' is a datetime column, and 'side' is a string column w
 The solution was to convert the 'side' column into a boolean column and then group by it:
 
 {% highlight python %}
-bool_column = pc.if_else(
-    pc.equal(group_table['side'], 'buy'),
-    pa.scalar(True),
-    pa.scalar(False)
-)
-group_table_with_combined = group_table.append_column("bool_side", bool_column)
-keys  = ['ts_ceiling', 'bool_side']
-grouped = group_table_with_combined.group_by(keys).aggregate([
+bool_column = pc.equal(table['side'], 'buy')
+table_with_bool = table.append_column("bool_side", bool_column)
+keys = ['ts_ceiling', 'bool_side']
+grouped = table_with_bool.group_by(keys).aggregate([
     ('tradeId', 'count')
 ])
 {% endhighlight %}
